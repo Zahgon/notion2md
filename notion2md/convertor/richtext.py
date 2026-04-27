@@ -8,23 +8,23 @@ def text_link(item: dict):
 
 # Annotations
 def bold(content: str):
-    return f"**{content}**"
+    pass
 
 
 def italic(content: str):
-    return f"*{content}*"
+    pass
 
 
 def strikethrough(content: str):
-    return f"~~{content}~~"
+    pass
 
 
 def underline(content: str):
-    return f"<u>{content}</u>"
+    pass
 
 
 def code(content: str):
-    return f"`{content}`"
+    pass
 
 
 def color(content: str, color):
@@ -46,23 +46,23 @@ annotation_map = {
 
 # Mentions
 def _mention_link(content, url):
-    return f"([{content}]({url}])"
+    pass
 
 
 def user(information: dict):
-    return f"({information['content']})"
+    pass
 
 
 def page(information: dict):
-    return _mention_link(information["content"], information["url"])
+    pass
 
 
 def date(information: dict):
-    return f"({information['content']})"
+    pass
 
 
 def database(information: dict):
-    return _mention_link(information["content"], information["url"])
+    pass
 
 
 def mention_information(payload: dict):

@@ -32,40 +32,28 @@ class Exporter:
 
     @property
     def block_convertor(self):
-        if not self._block_convertor:
-            self._block_convertor = BlockConvertor(
-                self._config, self._client, self._io
-            )
-        return self._block_convertor
+        pass
 
     @property
     def config(self):
-        return self._config
+        pass
 
     @property
     def io(self):
-        return self._io
+        pass
 
     @io.setter
     def io(self, io):
-        self._io = io
+        pass
 
     def create_directories(self):
-        if not os.path.exists(self._config.tmp_path):
-            os.makedirs(self._config.tmp_path)
-        if not os.path.exists(self._config.output_path):
-            os.mkdir(self._config.output_path)
+        pass
 
     def get_blocks(self):
-        return self._client.get_children(self._config.target_id)
+        pass
 
     def make_zip(self):
-        zip_dir(
-            os.path.join(self._config.output_path, self._config.file_name)
-            + ".zip",
-            self._config.tmp_path,
-        )
-        shutil.rmtree(self._config.tmp_path)
+        pass
 
     def export(self):
         pass
@@ -73,31 +61,14 @@ class Exporter:
 
 class MarkdownExporter(Exporter):
     def export(self):
-        self.create_directories()
-        with open(
-            os.path.join(
-                self._config.tmp_path, self._config.file_name + ".md"
-            ),
-            "w",
-            encoding="utf-8",
-        ) as output:
-            output.write(self.block_convertor.convert(self.get_blocks()))
-        if not self._config.unzipped:
-            self.make_zip()
+        pass
 
 
 class StringExporter(Exporter):
     def export(self):
-        return self.block_convertor.to_string(self.get_blocks())
+        pass
 
 
 class CLIExporter(Exporter):
     def export(self, blocks):
-        with open(
-            os.path.join(
-                self._config.tmp_path, self._config.file_name + ".md"
-            ),
-            "w",
-            encoding="utf-8",
-        ) as output:
-            output.write(self.block_convertor.convert(blocks))
+        pass

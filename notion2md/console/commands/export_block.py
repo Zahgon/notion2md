@@ -76,51 +76,7 @@ or <highlight>specific path you entered</highlight>)
         sys.exit(1)
 
     def _parse_args(self):
-        args = {}
-        for k, v in self.io.input.options.items():
-            if k in ARGS_NEW_KEY_MAP:
-                args[ARGS_NEW_KEY_MAP[k]] = v
-            else:
-                pass
-        return args
+        pass
 
     def handle(self):
-        try:
-            args = self._parse_args()
-            exporter = CLIExporter(**args)
-            exporter.io = self.io
-            exporter.create_directories()
-            # Get actual blocks
-            self.line("")
-            with progress(
-                self.io,
-                status("Retrieving", "Notion blocks..."),
-                success("Retrieved", "Notion blocks..."),
-            ):
-                blocks = exporter.get_blocks()
-            # Write(Export) Markdown file
-            start_time = time.time()
-            self.success(
-                "Converting", f"<info>{str(len(blocks))}</info> blocks..."
-            )
-            exporter.export(blocks)
-            self.success(
-                "Converted",
-                f"<info>{str(len(blocks))}</info> blocks to Markdown{f' <dim>({time.time() - start_time:0.1f}s)</dim>' if not self.io.is_debug() else ''}",
-            )
-
-            # Compress Output files into a zip file
-            if not exporter.config.unzipped:
-                exporter.make_zip()
-                extension = ".zip"
-            else:
-                extension = ".md"
-            # Result and Time Check
-            self.success(
-                "Exported",
-                f'"<info>{exporter.config.file_name}{extension}</info>" in "<info>./{exporter.config.path_name}/</info>"',
-            )
-            self.line("")
-
-        except Exception as e:
-            self.error(e)
+        pass
